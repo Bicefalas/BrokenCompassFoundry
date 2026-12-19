@@ -68,10 +68,12 @@
       <div class="bc__jr__wealth">
         {{#each wealth as |tier|}}
           <div class="bc__jr__wealth__row">
-            {{#each tier.bars}}
-              <span class="bc__jr__bar {{#if this.filled}}is-filled{{/if}}" data-action="toggleBool"
-                    data-path="{{this.path}}"></span>
-            {{/each}}
+            <div class="bc__jr__wealth__bars">
+              {{#each tier.bars}}
+                <span class="bc__jr__bar {{#if this.filled}}is-filled{{/if}}" data-action="toggleBool"
+                      data-path="{{this.path}}"></span>
+              {{/each}}
+            </div>
             <span class="bc__jr__wealth__label">{{tier.label}}</span>
           </div>
         {{/each}}

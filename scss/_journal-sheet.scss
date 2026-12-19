@@ -120,34 +120,42 @@ input[type="text"].bc__jr__box,
 
 .bc__jr__assets__body {
   display: grid;
-  grid-template-columns: 1.1fr 1fr 1fr;
+  grid-template-columns: 1.25fr 1fr 1fr;
   gap: 1rem;
   align-items: start;
 }
 
+// Gold-bar pyramid: 1 + 2 + 3 + 4 bars, each row centred over the one below,
+// with all the labels lined up in their own column.
 .bc__jr__wealth {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
   align-items: center;
+  column-gap: 0.75rem;
+  row-gap: 0.35rem;
 }
 
 .bc__jr__wealth__row {
+  display: contents;
+}
+
+.bc__jr__wealth__bars {
   display: flex;
-  align-items: center;
+  justify-content: center;
   gap: 0.3rem;
 }
 
 .bc__jr__wealth__label {
-  margin-left: 0.4rem;
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .bc__jr__bar {
-  width: 2.2rem;
-  height: 1.1rem;
+  width: 2.3rem;
+  height: 1.2rem;
   border: 2px solid currentColor;
   border-radius: 3px;
   cursor: pointer;
