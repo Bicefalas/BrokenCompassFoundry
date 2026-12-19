@@ -3,7 +3,8 @@
 }
 
 .bc__ac__i_feel__state {
-  width: 7rem;
+  width: 9rem;
+  white-space: nowrap;
 
   &:first-child {
     text-align: right;
@@ -18,8 +19,29 @@
   }
 }
 
+// Blank rows of "Me siento": a free name next to the diamond
+.bc__ac__i_feel__state--custom {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.bc__ac__body .bc__ac__i_feel__state--custom input[type="text"].bc__ac__i_feel__custom {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 1.5rem;
+  padding: 0 0.25rem;
+  font-size: 0.85rem;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid currentColor;
+  border-radius: 0;
+  box-shadow: none;
+}
+
 .bc__ac__i_feel__field {
-  width: 4.5rem;
+  width: 6rem;
   text-align: center;
   font-size: 0.8rem;
   color: #bbbbbb;

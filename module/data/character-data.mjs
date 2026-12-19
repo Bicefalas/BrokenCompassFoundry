@@ -1,4 +1,4 @@
-import { FIELDS, SKILLS, FEELINGS } from "../config.mjs";
+import { FIELDS, SKILLS, FEELINGS, CUSTOM_FEELINGS } from "../config.mjs";
 
 import { text, flag, rank, count, numbered, group } from "./schema-helpers.mjs";
 
@@ -27,6 +27,10 @@ export class BCCharacterData extends foundry.abstract.TypeDataModel {
       fields: group(FIELDS, () => rank(2)),
       skills: group(SKILLS, () => rank(1)),
       feelings: group(FEELINGS, flag),
+      customFeelings: group(
+        CUSTOM_FEELINGS.flatMap((row) => [row.left, row.right]),
+        () => new SchemaField({ name: text(), active: flag() })
+      ),
       expertise: group(numbered("expertise", 6), text),
       scars: group(numbered("scars", 6), text),
       weapons: group(numbered("weapon", 5), () => new SchemaField({ name: text(), description: text() })),

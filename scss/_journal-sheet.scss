@@ -233,3 +233,22 @@ input[type="text"].bc__jr__box,
     }
   }
 }
+
+// Narrow windows: one column
+@container bc-sheet (max-width: 700px) {
+  .bc__jr__columns,
+  .bc__jr__time__body,
+  .bc__jr__assets__body,
+  .bc__jr__vehicle__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bc__jr__clock {
+    justify-self: center;
+  }
+
+  .bc__jr__vehicle__luck,
+  .bc__jr__trait {
+    justify-content: flex-start;
+  }
+}

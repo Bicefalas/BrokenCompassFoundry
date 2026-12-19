@@ -1,4 +1,4 @@
-import { FIELD_SKILLS, FIELD_FEELINGS } from "../config.mjs";
+import { FIELD_SKILLS, FIELD_FEELINGS, CUSTOM_FEELINGS } from "../config.mjs";
 import { capitalize, rankPips } from "../helpers.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -7,7 +7,7 @@ const { ActorSheetV2 } = foundry.applications.sheets;
 export class BCActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static DEFAULT_OPTIONS = {
     classes: ["brokencompass", "sheet"],
-    position: { width: "auto", height: "auto" },
+    position: { width: 920, height: "auto" },
     window: { resizable: true },
     form: { submitOnChange: true },
     actions: {
@@ -45,6 +45,7 @@ export class BCActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     }));
     context.fieldGroups = this.#getFieldsAndSkills();
     context.feelingGroups = this.#getFeelings();
+    context.customFeelings = this.#getCustomFeelings();
     context.journal = await this.#getJournal();
     return context;
   }
@@ -74,6 +75,17 @@ export class BCActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         pips: rankPips(skills[skill]),
       })),
     }));
+  }
+
+  #getCustomFeelings() {
+    const { customFeelings } = this.document.system;
+    const describe = (key) => ({
+      name: customFeelings[key].name,
+      active: customFeelings[key].active,
+      namePath: `system.customFeelings.${key}.name`,
+      activePath: `system.customFeelings.${key}.active`,
+    });
+    return CUSTOM_FEELINGS.map((row) => ({ left: describe(row.left), right: describe(row.right) }));
   }
 
   #getFeelings() {
@@ -106,7 +118,7 @@ export class BCActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static async #onToggleFeeling(event, target) {
     if (!this.isEditable) return;
     const { path } = target.dataset;
-    if (!/^system\.feelings\.\w+$/.test(path)) return;
+    if (!/^system\.(feelings\.\w+|customFeelings\.\w+\.active)$/.test(path)) return;
     const current = foundry.utils.getProperty(this.document, path);
     await this.document.update({ [path]: !current });
   }

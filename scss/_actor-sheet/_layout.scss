@@ -1,9 +1,10 @@
 .bc__ac__body {
   display: grid;
-  grid-template-columns: 280px repeat(4, 1fr);
+  grid-template-columns: 22rem repeat(4, minmax(0, 1fr));
   grid-template-rows:  auto;
   grid-gap: 1rem;
-  width: 750px;
+  width: 100%;
+  min-width: 0;
 
   grid-template-areas:
     'description description description portrait portrait'
@@ -31,3 +32,37 @@
   margin-bottom: 0.5rem;
 }
 
+
+// Narrow windows: stack everything in one column instead of cutting the sheet off.
+@container bc-sheet (max-width: 820px) {
+  .bc__ac__body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'description'
+      'portrait'
+      'skills'
+      'diceTray'
+      'luck'
+      'feelings'
+      'expertise'
+      'scars'
+      'weapons'
+      'pockets'
+      'bag'
+      'backpack'
+      'mags'
+      'journal';
+  }
+
+  .bc__ac__portrait {
+    width: 100%;
+    max-width: 16rem;
+    margin-inline: auto;
+  }
+
+  .bc__ac__fields_and_skills {
+    width: 100%;
+    max-width: 22rem;
+    margin-inline: auto;
+  }
+}

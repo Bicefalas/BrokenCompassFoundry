@@ -1,8 +1,11 @@
-// Keep the window inside the screen and let the sheet scroll.
+// Keep the window inside the screen; the sheet scrolls (both ways) when it does not fit.
 .application.brokencompass {
   max-height: calc(100vh - 2rem);
+  max-width: 100vw;
 
   .window-content {
-    overflow-y: auto;
+    overflow: auto;
+    // lets the sheets react to the window width (see the @container rules)
+    container: bc-sheet / inline-size;
   }
 }

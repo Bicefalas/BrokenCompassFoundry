@@ -31,7 +31,13 @@ export const FIELD_FEELINGS = [
   { name: "crime", states: ["untouchable", "scared"] },
 ];
 
-export const FEELINGS = [
-  ...FIELD_FEELINGS.flatMap((f) => f.states),
-  "feeling_1", "feeling_2", "feeling_3", "feeling_4",
+export const FEELINGS = FIELD_FEELINGS.flatMap((f) => f.states);
+
+/**
+ * The two blank rows of "Me siento": each row has a custom positive feeling (left)
+ * and a custom negative one (right), both with a free name.
+ */
+export const CUSTOM_FEELINGS = [
+  { left: "feeling_1", right: "feeling_2" },
+  { left: "feeling_3", right: "feeling_4" },
 ];

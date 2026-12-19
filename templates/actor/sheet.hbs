@@ -91,6 +91,23 @@
         </div>
       </div>
     {{/each}}
+    {{#each customFeelings as |row|}}
+      <div class="bc__ac__c_row">
+        <div class="bc__ac__i_feel__state bc__ac__i_feel__state--custom">
+          +
+          <span class="{{#if row.left.active}}icon-diamond_black_down{{else}}icon-diamond_white_down{{/if}}"
+                data-action="toggleFeeling" data-path="{{row.left.activePath}}"></span>
+          <input class="bc__ac__i_feel__custom" name="{{row.left.namePath}}" type="text" value="{{row.left.name}}" />
+        </div>
+        <div class="bc__ac__i_feel__field"></div>
+        <div class="bc__ac__i_feel__state bc__ac__i_feel__state--custom">
+          <input class="bc__ac__i_feel__custom" name="{{row.right.namePath}}" type="text" value="{{row.right.name}}" />
+          <span class="{{#if row.right.active}}icon-diamond_black_up{{else}}icon-diamond_white_up{{/if}}"
+                data-action="toggleFeeling" data-path="{{row.right.activePath}}"></span>
+          -
+        </div>
+      </div>
+    {{/each}}
   </section>
 
   <section class="bc__ac__expertise">

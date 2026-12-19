@@ -8,12 +8,14 @@
 
 .bc__ac-skills {
   display: flex;
+  flex-wrap: wrap;
   font-size: 1.2rem;
   justify-content: flex-end;
 }
 
 .bc__ac-fields {
   display: flex;
+  flex-wrap: wrap;
   font-size: 1.5rem;
   justify-content: flex-end;
   margin-right: 3rem;
