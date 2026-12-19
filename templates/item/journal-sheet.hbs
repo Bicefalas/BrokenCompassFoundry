@@ -1,0 +1,134 @@
+<div class="bc__jr__body">
+
+  <header>
+    <input class="bc__jr__title" name="name" type="text" value="{{item.name}}"
+           placeholder="{{localize 'BC.Journal.Title'}}" />
+  </header>
+
+  <section class="bc__jr__goals">
+    <label class="bc__jr__line">
+      <span>{{localize "BC.Journal.Seeking"}}</span>
+      <input name="system.seeking" type="text" value="{{system.seeking}}" />
+    </label>
+    <label class="bc__jr__line">
+      <span>{{localize "BC.Journal.AlsoSeeking"}}</span>
+      <input name="system.rival" type="text" value="{{system.rival}}" />
+    </label>
+  </section>
+
+  <div class="bc__jr__columns">
+    <section>
+      <h4 class="bc__jr__subheading">{{localize "BC.Journal.TreasureClues"}}</h4>
+      {{#each system.treasureClues as |clue|}}
+        <input class="bc__jr__box" name="system.treasureClues.{{@key}}" type="text" value="{{clue}}" />
+      {{/each}}
+    </section>
+    <section>
+      <h4 class="bc__jr__subheading">{{localize "BC.Journal.RivalClues"}}</h4>
+      {{#each system.rivalClues as |clue|}}
+        <input class="bc__jr__box" name="system.rivalClues.{{@key}}" type="text" value="{{clue}}" />
+      {{/each}}
+    </section>
+  </div>
+
+  <section class="bc__jr__time">
+    <h4 class="bc__jr__subheading">{{localize "BC.Journal.Time"}}</h4>
+    <div class="bc__jr__columns">
+      <label class="bc__jr__line">
+        <span>{{localize "BC.Journal.Season"}}</span>
+        <input name="system.season" type="text" value="{{system.season}}" />
+      </label>
+      <label class="bc__jr__line">
+        <span>{{localize "BC.Journal.Epoch"}}</span>
+        <input name="system.epoch" type="text" value="{{system.epoch}}" />
+      </label>
+    </div>
+    <div class="bc__jr__time__body">
+      <div class="bc__jr__episodes">
+        {{#each episodes}}
+          <label class="bc__jr__line">
+            <span>{{this.label}}</span>
+            <input name="system.episodes.{{this.key}}" type="text" value="{{this.value}}" />
+          </label>
+        {{/each}}
+      </div>
+      <div class="bc__jr__clock">
+        {{#each clock}}
+          <span class="bc__jr__circle bc__jr__clock__mark {{#if this.filled}}is-filled{{/if}}"
+                style="--a: {{this.angle}}deg" data-action="toggleBool" data-path="{{this.path}}"></span>
+        {{/each}}
+      </div>
+    </div>
+  </section>
+
+  <section class="bc__jr__assets">
+    <h4 class="bc__jr__subheading">{{localize "BC.Journal.Assets"}}</h4>
+    <div class="bc__jr__assets__body">
+
+      <div class="bc__jr__wealth">
+        {{#each wealth as |tier|}}
+          <div class="bc__jr__wealth__row">
+            {{#each tier.bars}}
+              <span class="bc__jr__bar {{#if this.filled}}is-filled{{/if}}" data-action="toggleBool"
+                    data-path="{{this.path}}"></span>
+            {{/each}}
+            <span class="bc__jr__wealth__label">{{tier.label}}</span>
+          </div>
+        {{/each}}
+      </div>
+
+      {{#each assets as |asset|}}
+        <div class="bc__jr__asset">
+          <textarea name="{{asset.textPath}}" placeholder="{{asset.label}}">{{asset.text}}</textarea>
+          <div class="bc__jr__luckrow">
+            {{#each asset.luck}}
+              <span class="bc__jr__circle {{#if this.filled}}is-filled{{/if}}" data-action="toggleBool"
+                    data-path="{{this.path}}"></span>
+            {{/each}}
+          </div>
+          {{#each asset.fields as |field|}}
+            <div class="bc__jr__asset__field">
+              <span>{{field.label}}</span>
+              {{> "systems/brokencompass/templates/actor/partials/value-indicator.hbs" path=field.path pips=field.pips}}
+            </div>
+          {{/each}}
+        </div>
+      {{/each}}
+    </div>
+  </section>
+
+  <section class="bc__jr__vehicle">
+    <h4 class="bc__jr__subheading">{{localize "BC.Journal.Vehicle.Title"}}</h4>
+    <div class="bc__jr__vehicle__body">
+      <div class="bc__jr__vehicle__data">
+        <label class="bc__jr__line">
+          <span>{{localize "BC.Journal.Vehicle.Name"}}</span>
+          <input name="system.vehicle.name" type="text" value="{{system.vehicle.name}}" />
+        </label>
+        <label class="bc__jr__line">
+          <span>{{localize "BC.Journal.Vehicle.Model"}}</span>
+          <input name="system.vehicle.model" type="text" value="{{system.vehicle.model}}" />
+        </label>
+      </div>
+      <div class="bc__jr__vehicle__luck">
+        <span>{{localize "BC.Sheet.Descriptions.Luck"}}</span>
+        <div class="bc__jr__luckrow">
+          {{#each vehicleLuck}}
+            <span class="bc__jr__circle {{#if this.filled}}is-filled{{/if}}" data-action="toggleBool"
+                  data-path="{{this.path}}"></span>
+          {{/each}}
+        </div>
+      </div>
+      <div class="bc__jr__vehicle__traits">
+        {{#each vehicleTraits}}
+          <div class="bc__jr__trait">
+            <span>{{this.label}}</span>
+            <span class="{{#if this.filled}}icon-diamond_black_down{{else}}icon-diamond_white_down{{/if}}"
+                  data-action="toggleBool" data-path="{{this.path}}"></span>
+          </div>
+        {{/each}}
+      </div>
+    </div>
+  </section>
+
+</div>

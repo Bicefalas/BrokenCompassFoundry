@@ -1,0 +1,17 @@
+{
+  "name": "brokencompass",
+  "version": "2.0.0",
+  "description": "Broken Compass system for Foundry VTT v14",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build:css": "sass --no-source-map scss/styles.scss styles/brokencompass.css",
+    "watch:css": "sass --watch --no-source-map scss/styles.scss styles/brokencompass.css"
+  },
+  "devDependencies": {
+    "sass": "^1.109.0"
+  },
+  "dependencies": {
+    "handlebars": "^4.7.10"
+  }
+}

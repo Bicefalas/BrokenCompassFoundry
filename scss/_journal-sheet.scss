@@ -1,0 +1,227 @@
+.bc__jr__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.bc__jr__title {
+  width: 100%;
+  height: auto;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid currentColor;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.bc__jr__subheading {
+  margin: 0 0 0.25rem;
+  font-size: 1.3rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.bc__jr__goals {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bc__jr__line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+
+  span {
+    flex: 0 0 auto;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  input[type="text"] {
+    flex: 1 1 auto;
+    min-width: 0;
+    color: inherit;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid currentColor;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+input[type="text"].bc__jr__box,
+.bc__jr__asset textarea {
+  color: #191813;
+  background: #ffffff;
+  border-radius: 3px;
+}
+
+.bc__jr__columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+}
+
+.bc__jr__time__body {
+  display: grid;
+  grid-template-columns: 1fr 11rem;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+
+.bc__jr__episodes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.bc__jr__clock {
+  position: relative;
+  width: 11rem;
+  height: 11rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.bc__jr__circle {
+  display: inline-block;
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  cursor: pointer;
+
+  &.is-filled {
+    background: currentColor;
+  }
+}
+
+.bc__jr__clock__mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: -0.6rem 0 0 -0.6rem;
+  transform: rotate(var(--a)) translateY(-4.3rem) rotate(calc(var(--a) * -1));
+}
+
+.bc__jr__assets__body {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.bc__jr__wealth {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.bc__jr__wealth__row {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.bc__jr__wealth__label {
+  margin-left: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.bc__jr__bar {
+  width: 2.2rem;
+  height: 1.1rem;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  cursor: pointer;
+
+  &.is-filled {
+    background: currentColor;
+  }
+}
+
+.bc__jr__asset {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  textarea {
+    width: 100%;
+    height: 9rem;
+    resize: none;
+  }
+}
+
+.bc__jr__luckrow {
+  display: flex;
+  gap: 0.25rem;
+  justify-content: flex-end;
+}
+
+.bc__jr__asset__field {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.bc__jr__vehicle__body {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.bc__jr__vehicle__data {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.bc__jr__vehicle__luck {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.bc__jr__trait {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+
+  span[class^="icon-"] {
+    cursor: pointer;
+
+    &::before {
+      margin: 0;
+    }
+  }
+}

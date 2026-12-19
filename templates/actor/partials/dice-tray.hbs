@@ -1,0 +1,11 @@
+<div class="bc__ac__dice-tray">
+  <h4 class="bc__ac__subheading">{{localize "BC.Sheet.RollTheDice"}}</h4>
+  <div class="bc__ac__dice-tray__dice">
+    <button type="button" class="bc__ac__dice-tray__coin_flip" data-action="flipCoin">
+      {{localize "BC.Sheet.FlipTheCoin"}}
+    </button>
+    {{#each dice}}
+      <button type="button" data-action="rollDice" data-dice="{{this}}">{{this}}</button>
+    {{/each}}
+  </div>
+</div>

@@ -1,0 +1,41 @@
+.bc__ac__journal {
+  grid-area: journal;
+  border: 1px dashed color-mix(in srgb, currentColor 40%, transparent);
+  border-radius: 6px;
+  padding: 0 0.75rem 0.75rem;
+
+  &.is-over {
+    border-color: currentColor;
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+}
+
+.bc__ac__journal__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  img {
+    width: 2.5rem;
+    height: 2.5rem;
+    object-fit: cover;
+    border: none;
+  }
+
+  button {
+    flex: 0 0 auto;
+    width: auto;
+  }
+}
+
+.bc__ac__journal__name {
+  flex: 1 1 auto;
+  font-weight: 600;
+}
+
+.bc__ac__journal__empty {
+  margin: 0.5rem 0 0;
+  text-align: center;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}

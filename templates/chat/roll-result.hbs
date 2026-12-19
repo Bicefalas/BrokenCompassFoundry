@@ -1,0 +1,36 @@
+<div data-actor-uuid="{{actorUuid}}" class="brokencompass chat-card">
+  <h2>{{localize "BC.Sheet.Chat.Roll"}}</h2>
+  {{#if pairsDice.length}}
+    <h3>{{localize "BC.Sheet.Chat.EqualDice"}}</h3>
+    <div class="bc-dice">
+      {{#each pairsDice}}<span class="bc-die">{{this}}</span>{{/each}}
+    </div>
+  {{/if}}
+
+  {{#if restDice.length}}
+    <h3>{{localize "BC.Sheet.Chat.RestDice"}}</h3>
+    <div class="bc-dice">
+      {{#each restDice}}<span class="bc-die">{{this}}</span>{{/each}}
+    </div>
+  {{/if}}
+  <hr>
+  <h2>{{localize "BC.Sheet.Chat.Successes"}}</h2>
+  <div>{{localize "BC.Sheet.Successes.Basic"}} {{successes.basic}}</div>
+  <div>{{localize "BC.Sheet.Successes.Critical"}} {{successes.critical}}</div>
+  <div>{{localize "BC.Sheet.Successes.Extreme"}} {{successes.extrem}}</div>
+  <div>{{localize "BC.Sheet.Successes.Impossible"}} {{successes.impossible}}</div>
+  <hr>
+
+  {{#if useExpertise}}
+    <button type="button" data-bc-action="reroll" data-dice="{{restDice.length}}" data-pairs="{{pairsValue}}"
+            data-roll-count="{{rollCount}}" data-expertise="1">{{localize "BC.Sheet.Chat.IHaveExpertise"}}</button>
+  {{/if}}
+  {{#if takeARisk}}
+    <button type="button" data-bc-action="reroll" data-dice="{{restDice.length}}" data-pairs="{{pairsValue}}"
+            data-roll-count="{{rollCount}}" data-expertise="0">{{localize "BC.Sheet.Chat.ReRoll"}}</button>
+  {{/if}}
+  {{#if allIn}}
+    <button type="button" data-bc-action="reroll" data-dice="{{restDice.length}}" data-pairs="{{pairsValue}}"
+            data-roll-count="{{rollCount}}" data-expertise="0">{{localize "BC.Sheet.Chat.AllIn"}}</button>
+  {{/if}}
+</div>

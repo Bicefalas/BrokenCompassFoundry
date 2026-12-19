@@ -1,0 +1,13 @@
+<div class="bc__ac-fields">
+  <strong>{{field.label}}</strong>
+  {{> "systems/brokencompass/templates/actor/partials/value-indicator.hbs" path=field.path pips=field.pips}}
+</div>
+
+<section class="bc-actorsheet-skills">
+  {{#each field.skills}}
+    <div class="bc__ac-skills">
+      <span>{{this.label}}</span>
+      {{> "systems/brokencompass/templates/actor/partials/value-indicator.hbs" path=this.path pips=this.pips}}
+    </div>
+  {{/each}}
+</section>

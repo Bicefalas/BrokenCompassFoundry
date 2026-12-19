@@ -1,0 +1,71 @@
+{
+  "id": "brokencompass",
+  "title": "Broken Compass",
+  "description": "The basic Broken Compass system for FoundryVTT, based on the TTRPG from TwoLittleMice",
+  "version": "2.1.1",
+  "manifest": "https://github.com/Bicefalas/BrokenCompassFoundry/releases/latest/download/system.json",
+  "download": "https://github.com/Bicefalas/BrokenCompassFoundry/releases/download/v2.1.0/system.zip",
+  "authors": [
+    {
+      "name": "Patrick Bauer"
+    },
+    {
+      "name": "RackNar"
+    },
+    {
+      "name": "Hauke Frahmann"
+    }
+  ],
+  "license": "MIT",
+  "url": "https://github.com/Bicefalas/BrokenCompassFoundry",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "esmodules": [
+    "brokencompass.mjs"
+  ],
+  "styles": [
+    "styles/brokencompass.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "languages/en.json"
+    },
+    {
+      "lang": "de",
+      "name": "Deutsch",
+      "path": "languages/de.json"
+    },
+    {
+      "lang": "es",
+      "name": "Spanish",
+      "path": "languages/es.json"
+    },
+    {
+      "lang": "it",
+      "name": "Italian",
+      "path": "languages/it.json"
+    },
+    {
+      "lang": "pl",
+      "name": "Polish",
+      "path": "languages/pl.json"
+    },
+    {
+      "lang": "fr",
+      "name": "French",
+      "path": "languages/fr.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": {}
+    },
+    "Item": {
+      "journal": {}
+    }
+  }
+}

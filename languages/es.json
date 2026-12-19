@@ -1,0 +1,134 @@
+{
+  "BC": {
+    "name": "BrokenCompass",
+    "Sheet": {
+      "Descriptions": {
+        "Name": "Soy",
+        "Callme": "Llámame si necesitas",
+        "Needme": " ",
+        "Feelathome": "Lugares a los que llamo hogar",
+        "Heritage": "Ascendencia",
+        "Homeland": "Patria",
+        "Workplace": "Lugar de trabajo",
+        "Luck": "Suerte",
+        "Word": "Palabras por las que vivir",
+        "Feelings": "Me siento",
+        "Expertise": "Especialidades",
+        "Weapons": "Armas y equipamiento",
+        "Scars": "Cicatrices y experiencias",
+        "Pockets": "Bolsillos",
+        "Backpack": "Mochila",
+        "Bag": "Bolsa",
+        "Mags": "Cargadores",
+        "MaxLuck": "Suerte máx.",
+        "LuckCoin": "Moneda de la suerte"
+      },
+      "Fields": {
+        "Action": "Acción",
+        "Guts": "Redaños",
+        "Knowledge": "Conocimiento",
+        "Society": "Sociedad",
+        "Wild": "Naturaleza",
+        "Crime": "Crimen"
+      },
+      "Skills": {
+        "Fight": "Pelear",
+        "Leadership": "Liderazgo",
+        "Stunt": "Acrobacias",
+        "Cool": "Frialdad",
+        "Drive": "Conducir",
+        "Shoot": "Disparar",
+        "Culture": "Cultura",
+        "FirstAid": "Primeros Auxilios",
+        "Tech": "Tecnología",
+        "Charm": "Seducir",
+        "Eloquence": "Elocuencia",
+        "Observation": "Observar",
+        "Scout": "Explorar",
+        "Survival": "Supervivencia",
+        "Tough": "Resistencia",
+        "Alert": "Alerta",
+        "Dexterity": "Destreza",
+        "Stealth": "Sigilo"
+      },
+      "Feelings": {
+        "Powerful": "Poderoso",
+        "Bleeding": "Sangrando",
+        "Daring": "Osado",
+        "Shocked": "Conmocionado",
+        "Focused": "Centrado",
+        "Dizzy": "Aturdido",
+        "Confident": "Seguro",
+        "Embarrassed": "Avergonzado",
+        "Fierce": "Feroz",
+        "Broken": "Roto",
+        "Untouchable": "Intocable",
+        "Scared": "Asustado",
+        "Young": "Joven",
+        "Old": "Viejo",
+        "Hurt": "Herido",
+        "Wreck": "Un desastre"
+      },
+      "Successes": {
+        "Basic": "Básico",
+        "Critical": "Crítico",
+        "Extreme": "Extremo",
+        "Impossible": "Imposible"
+      },
+      "RollTheDice": "Tira los dados",
+      "Chat": {
+        "Roll": "Tirada",
+        "RestDice": "Dados Reservados",
+        "Successes": "Éxitos",
+        "IHaveExpertise": "Tengo una Especialidad",
+        "ReRoll": "Riesgo",
+        "EqualDice": "Dados iguales",
+        "AllIn": "Todo o Nada"
+      },
+      "FlipTheCoin": "Lanzar la moneda",
+      "Journal": {
+        "Title": "Diario de viaje",
+        "Open": "Abrir",
+        "Unequip": "Desequipar",
+        "Drop": "Arrastra aquí un diario de viaje para equiparlo",
+        "Missing": "Diario no disponible (revisa los permisos)",
+        "WrongType": "Aquí solo se puede equipar un diario de viaje."
+      }
+    },
+    "Journal": {
+      "Title": "Diario de viaje",
+      "SheetLabel": "Diario de viaje",
+      "Seeking": "Estamos buscando",
+      "AlsoSeeking": "Pero también lo busca",
+      "TreasureClues": "Pistas sobre el tesoro",
+      "RivalClues": "Pistas sobre el rival",
+      "Time": "Tiempo",
+      "Season": "Temporada",
+      "Epoch": "Época",
+      "Assets": "Activos",
+      "Asset": "Activo",
+      "Wealth": {
+        "Loaded": "Forrado",
+        "Rich": "Rico",
+        "WellOff": "Pudiente",
+        "GettingBy": "Va tirando"
+      },
+      "Vehicle": {
+        "Title": "Vehículo",
+        "Name": "Nombre",
+        "Model": "Modelo",
+        "Water": "Agua",
+        "Land": "Tierra",
+        "Air": "Aire"
+      }
+    }
+  },
+  "TYPES": {
+    "Actor": {
+      "character": "Personaje"
+    },
+    "Item": {
+      "journal": "Diario de viaje"
+    }
+  }
+}

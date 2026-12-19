@@ -1,0 +1,26 @@
+.brokencompass.chat-card {
+  .bc-dice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .bc-die {
+    display: inline-block;
+    width: 2rem;
+    height: 2rem;
+    line-height: 2rem;
+    text-align: center;
+    border: 1px solid;
+    border-radius: 5px;
+  }
+
+  h2,
+  h3 {
+    margin: 0.5rem 0;
+  }
+
+  button + button {
+    margin-top: 0.25rem;
+  }
+}

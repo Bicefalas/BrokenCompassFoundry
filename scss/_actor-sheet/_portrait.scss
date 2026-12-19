@@ -1,0 +1,14 @@
+.bc__ac__portrait {
+  grid-area: portrait;
+  background: #ffffff;
+  min-height: 220px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: none;
+    cursor: pointer;
+  }
+}

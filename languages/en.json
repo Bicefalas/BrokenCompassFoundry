@@ -1,0 +1,134 @@
+{
+  "BC": {
+    "name": "BrokenCompass",
+    "Sheet": {
+      "Descriptions": {
+        "Name": "I am",
+        "Callme": "Call me if you need a",
+        "Needme": " ",
+        "Feelathome": "Places I call home",
+        "Heritage": "Heritage",
+        "Homeland": "Homeland",
+        "Workplace": "Workplace",
+        "Luck": "Luck",
+        "LuckCoin": "Luck Coin",
+        "MaxLuck": "max. Luck",
+        "Word": "Words to live by",
+        "Feelings": "I feel",
+        "Expertise": "Expertise",
+        "Weapons": "Weapons & Gear",
+        "Scars": "Scars and Experiences",
+        "Pockets": "Pockets",
+        "Backpack": "Backpack",
+        "Bag": "Bag",
+        "Mags": "Mags"
+      },
+      "Fields": {
+        "Action": "Action",
+        "Guts": "Guts",
+        "Knowledge": "Knowledge",
+        "Society": "Society",
+        "Wild": "Wild",
+        "Crime": "Crime"
+      },
+      "Skills": {
+        "Fight": "Fight",
+        "Leadership": "Leadership",
+        "Stunt": "Stunt",
+        "Cool": "Cool",
+        "Drive": "Drive",
+        "Shoot": "Shoot",
+        "Culture": "Culture",
+        "FirstAid": "First Aid",
+        "Tech": "Tech",
+        "Charm": "Charm",
+        "Eloquence": "Eloquence",
+        "Observation": "Observation",
+        "Scout": "Scout",
+        "Survival": "Survival",
+        "Tough": "Tough",
+        "Alert": "Alert",
+        "Dexterity": "Dexterity",
+        "Stealth": "Stealth"
+      },
+      "Feelings": {
+        "Powerful": "Powerful",
+        "Bleeding": "Bleeding",
+        "Daring": "Daring",
+        "Shocked": "Shocked",
+        "Focused": "Focused",
+        "Dizzy": "Dizzy",
+        "Confident": "Confident",
+        "Embarrassed": "Embarrassed",
+        "Fierce": "Fierce",
+        "Broken": "Broken",
+        "Untouchable": "Untouchable",
+        "Scared": "Scared",
+        "Young": "Young",
+        "Old": "Old",
+        "Hurt": "Hurt",
+        "Wreck": "A Wreck"
+      },
+      "Successes": {
+        "Basic": "Basic",
+        "Critical": "Critical",
+        "Extreme": "Extreme",
+        "Impossible": "Impossible"
+      },
+      "RollTheDice": "Roll the dice",
+      "FlipTheCoin": "Flip the Coin",
+      "Chat": {
+        "Roll": "Roll",
+        "RestDice": "Remaining dice",
+        "Successes": "Successes",
+        "IHaveExpertise": "I have expertise",
+        "ReRoll": "Take a risk",
+        "EqualDice": "Equal dice",
+        "AllIn": "All or nothing"
+      },
+      "Journal": {
+        "Title": "Travel Journal",
+        "Open": "Open",
+        "Unequip": "Unequip",
+        "Drop": "Drag a Travel Journal here to equip it",
+        "Missing": "Journal not available (check permissions)",
+        "WrongType": "Only a Travel Journal can be equipped here."
+      }
+    },
+    "Journal": {
+      "Title": "Travel Journal",
+      "SheetLabel": "Travel Journal",
+      "Seeking": "We are searching for",
+      "AlsoSeeking": "But it is also sought by",
+      "TreasureClues": "Clues about the treasure",
+      "RivalClues": "Clues about the rival",
+      "Time": "Time",
+      "Season": "Season",
+      "Epoch": "Epoch",
+      "Assets": "Assets",
+      "Asset": "Asset",
+      "Wealth": {
+        "Loaded": "Loaded",
+        "Rich": "Rich",
+        "WellOff": "Well-off",
+        "GettingBy": "Getting by"
+      },
+      "Vehicle": {
+        "Title": "Vehicle",
+        "Name": "Name",
+        "Model": "Model",
+        "Water": "Water",
+        "Land": "Land",
+        "Air": "Air"
+      }
+    }
+  },
+  "TYPES": {
+    "Actor": {
+      "character": "Character"
+    },
+    "Item": {
+      "journal": "Travel Journal"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+// Keep the window inside the screen and let the sheet scroll.
+.application.brokencompass {
+  max-height: calc(100vh - 2rem);
+
+  .window-content {
+    overflow-y: auto;
+  }
+}

@@ -1,0 +1,637 @@
+@charset "UTF-8";
+@font-face {
+  font-family: "brokencompass";
+  src: url("../assets/font/fontello-bc/brokencompass.woff2?27449710") format("woff2"), url("../assets/font/fontello-bc/brokencompass.woff?27449710") format("woff"), url("../assets/font/fontello-bc/brokencompass.ttf?27449710") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+/* Chrome hack: SVG is rendered more smooth in Windozze. 100% magic, uncomment if you need it. */
+/* Note, that will break hinting! In other OS-es font will be not as sharp as it could be */
+/*
+@media screen and (-webkit-min-device-pixel-ratio:0) {
+  @font-face {
+    font-family: 'brokencompass';
+    src: url('../font/brokencompass.svg?27449710#brokencompass') format('svg');
+  }
+}
+*/
+.brokencompass [class^=icon-]::before,
+.brokencompass [class*=" icon-"]::before {
+  font-family: "brokencompass";
+  font-style: normal;
+  font-weight: normal;
+  speak: never;
+  display: inline-block;
+  text-decoration: inherit;
+  width: 1em;
+  margin-right: 0.2em;
+  text-align: center;
+  /* opacity: .8; */
+  /* For safety - reset parent styles, that can break glyph codes*/
+  font-variant: normal;
+  text-transform: none;
+  /* fix buttons height, for twitter bootstrap */
+  line-height: 1em;
+  /* Animation center compensation - margins should be symmetric */
+  /* remove if not needed */
+  margin-left: 0.2em;
+  /* you can be more comfortable with increased icons size */
+  /* font-size: 120%; */
+  /* Font smoothing. That was taken from TWBS */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Uncomment for 3D effect */
+  /* text-shadow: 1px 1px 1px rgba(127, 127, 127, 0.3); */
+}
+
+.brokencompass .icon-diamond_black_down::before {
+  content: "\e800";
+}
+
+/* '' */
+.brokencompass .icon-diamond_black_up::before {
+  content: "\e801";
+}
+
+/* '' */
+.brokencompass .icon-diamond_white_down::before {
+  content: "\e802";
+}
+
+/* '' */
+.brokencompass .icon-diamond_white_up::before {
+  content: "\e803";
+}
+
+/* '' */
+.bc__ac__body {
+  display: grid;
+  grid-template-columns: 280px repeat(4, 1fr);
+  grid-template-rows: auto;
+  grid-gap: 1rem;
+  width: 750px;
+  grid-template-areas: "description description description portrait portrait" "skills diceTray diceTray diceTray diceTray" "skills luck luck luck luck" "skills feelings feelings feelings feelings" "skills expertise expertise scars scars" "skills weapons weapons weapons weapons" "skills pockets pockets bag bag" "skills backpack backpack mags mags" "skills journal journal journal journal";
+}
+
+.bc__ac__row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.bc__ac__c_row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+
+.bc__ac__subheading {
+  font-size: 1.3rem;
+  text-align: center;
+  font-weight: 500;
+  line-height: 1;
+  height: 2.3rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.bc__ac__label {
+  flex: 1 1 auto;
+  white-space: nowrap;
+}
+
+.bc__ac__dice-tray {
+  grid-area: diceTray;
+}
+
+.bc__ac__dice-tray__dice {
+  display: flex;
+}
+
+.bc__ac__value-indicator {
+  width: 4em;
+  display: flex;
+  margin: 0 0 0 0.5rem;
+}
+.bc__ac__value-indicator span {
+  width: 1em;
+  margin: 0 -0.1em;
+  padding: 0;
+  display: inline-block;
+  cursor: pointer;
+}
+.bc__ac__value-indicator span::before {
+  margin: 0;
+}
+
+.bc__ac__input {
+  flex: 1 1 auto;
+}
+
+.bc__ac__body input[type=text] {
+  background: #ffffff;
+  color: #191813;
+  border-radius: 0;
+}
+
+.bc__ac__label {
+  height: 26px;
+  line-height: 26px;
+}
+
+.bc__ac__backpack {
+  grid-area: backpack;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bc__ac__bag {
+  grid-area: bag;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bc__ac__description {
+  grid-area: description;
+}
+.bc__ac__description input[type=text] {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  background: transparent;
+  color: inherit;
+  border: none;
+  border-bottom: 1px solid currentColor;
+  border-radius: 0;
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.bc__ac__portrait {
+  grid-area: portrait;
+  background: #ffffff;
+  min-height: 220px;
+}
+.bc__ac__portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: none;
+  cursor: pointer;
+}
+
+.bc__ac__scars_experience {
+  grid-area: scars;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bc__ac__expertise {
+  grid-area: expertise;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bc__ac__feelings {
+  grid-area: feelings;
+}
+
+.bc__ac__i_feel__state {
+  width: 7rem;
+}
+.bc__ac__i_feel__state:first-child {
+  text-align: right;
+}
+.bc__ac__i_feel__state span {
+  cursor: pointer;
+}
+.bc__ac__i_feel__state span::before {
+  margin: 0;
+}
+
+.bc__ac__i_feel__field {
+  width: 4.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #bbbbbb;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bc__ac__fields_and_skills {
+  grid-area: skills;
+}
+
+.bc-actorsheet-skills {
+  margin-bottom: 3rem;
+}
+
+.bc__ac-skills {
+  display: flex;
+  font-size: 1.2rem;
+  justify-content: flex-end;
+}
+
+.bc__ac-fields {
+  display: flex;
+  font-size: 1.5rem;
+  justify-content: flex-end;
+  margin-right: 3rem;
+}
+
+.bc__ac__the_luck {
+  grid-area: luck;
+}
+
+.bc__ac__the_luck__row {
+  display: flex;
+  align-items: center;
+}
+
+input[type=text].bc__ac__the_luck__max_luck {
+  width: 2.5rem;
+  text-align: center;
+  margin-left: 0.5rem;
+  margin-right: auto;
+}
+
+.bc__ac__the_luck__count {
+  margin-right: auto;
+  font-size: 0.8rem;
+}
+.bc__ac__the_luck__count input[type=checkbox] {
+  margin: 0;
+}
+
+.bc__ac__the_luck__coin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+input[type=text].bc__ac__the_luck__luck_coins {
+  width: 2rem;
+  height: 2rem;
+  font-size: 1.5rem;
+  text-align: center;
+  line-height: 2rem;
+  padding: 0;
+}
+
+.bc__ac__mags {
+  grid-area: mags;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bc__ac__mags__row {
+  display: flex;
+  gap: 0.25rem;
+}
+.bc__ac__mags__row span:first-child {
+  flex: 1 1 auto;
+}
+
+.bc__ac__mags__pocket,
+.bc__ac__mags__bag,
+.bc__ac__mags__backpack {
+  flex: 0 0 2.5rem;
+}
+
+.bc__ac__mags__label {
+  overflow: hidden;
+  font-size: 0.4rem;
+  color: #666666;
+  text-transform: uppercase;
+  flex: 0 0 2.5rem;
+  text-align: center;
+}
+
+.bc__ac__pockets {
+  grid-area: pockets;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bc__ac__weapons_gear {
+  grid-area: weapons;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bc__ac__weapons_gear__row {
+  display: flex;
+  align-items: center;
+}
+
+.bc__ac__weapons_gear__name {
+  flex: 1 1 30%;
+}
+
+.bc__ac__weapons_gear__description,
+input[type=text].bc__ac__weapons_gear__description {
+  flex: 2 1 70%;
+  font-size: 0.8em;
+  height: 2rem;
+}
+
+.bc__ac__journal {
+  grid-area: journal;
+  border: 1px dashed color-mix(in srgb, currentColor 40%, transparent);
+  border-radius: 6px;
+  padding: 0 0.75rem 0.75rem;
+}
+.bc__ac__journal.is-over {
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.bc__ac__journal__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.bc__ac__journal__item img {
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: cover;
+  border: none;
+}
+.bc__ac__journal__item button {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+.bc__ac__journal__name {
+  flex: 1 1 auto;
+  font-weight: 600;
+}
+
+.bc__ac__journal__empty {
+  margin: 0.5rem 0 0;
+  text-align: center;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.brokencompass.chat-card .bc-dice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.brokencompass.chat-card .bc-die {
+  display: inline-block;
+  width: 2rem;
+  height: 2rem;
+  line-height: 2rem;
+  text-align: center;
+  border: 1px solid;
+  border-radius: 5px;
+}
+.brokencompass.chat-card h2,
+.brokencompass.chat-card h3 {
+  margin: 0.5rem 0;
+}
+.brokencompass.chat-card button + button {
+  margin-top: 0.25rem;
+}
+
+.application.brokencompass {
+  max-height: calc(100vh - 2rem);
+}
+.application.brokencompass .window-content {
+  overflow-y: auto;
+}
+
+.bc__jr__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.bc__jr__title {
+  width: 100%;
+  height: auto;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid currentColor;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.bc__jr__subheading {
+  margin: 0 0 0.25rem;
+  font-size: 1.3rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.bc__jr__goals {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bc__jr__line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.bc__jr__line span {
+  flex: 0 0 auto;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.bc__jr__line input[type=text] {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid currentColor;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+input[type=text].bc__jr__box,
+.bc__jr__asset textarea {
+  color: #191813;
+  background: #ffffff;
+  border-radius: 3px;
+}
+
+.bc__jr__columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.bc__jr__columns section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.bc__jr__time__body {
+  display: grid;
+  grid-template-columns: 1fr 11rem;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+
+.bc__jr__episodes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.bc__jr__clock {
+  position: relative;
+  width: 11rem;
+  height: 11rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.bc__jr__circle {
+  display: inline-block;
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.bc__jr__circle.is-filled {
+  background: currentColor;
+}
+
+.bc__jr__clock__mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: -0.6rem 0 0 -0.6rem;
+  transform: rotate(var(--a)) translateY(-4.3rem) rotate(calc(var(--a) * -1));
+}
+
+.bc__jr__assets__body {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.bc__jr__wealth {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.bc__jr__wealth__row {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.bc__jr__wealth__label {
+  margin-left: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.bc__jr__bar {
+  width: 2.2rem;
+  height: 1.1rem;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.bc__jr__bar.is-filled {
+  background: currentColor;
+}
+
+.bc__jr__asset {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.bc__jr__asset textarea {
+  width: 100%;
+  height: 9rem;
+  resize: none;
+}
+
+.bc__jr__luckrow {
+  display: flex;
+  gap: 0.25rem;
+  justify-content: flex-end;
+}
+
+.bc__jr__asset__field {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.bc__jr__vehicle__body {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.bc__jr__vehicle__data {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.bc__jr__vehicle__luck {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.bc__jr__trait {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.bc__jr__trait span[class^=icon-] {
+  cursor: pointer;
+}
+.bc__jr__trait span[class^=icon-]::before {
+  margin: 0;
+}

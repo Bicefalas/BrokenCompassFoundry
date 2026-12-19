@@ -1,0 +1,202 @@
+<div class="bc__ac__body">
+
+  <div class="bc__ac__description">
+
+    <div class="bc__ac__row">
+      <span class="bc__ac__label">{{localize "BC.Sheet.Descriptions.Name"}}</span>
+      <input class="bc__ac__input" name="name" type="text" value="{{actor.name}}" />
+    </div>
+
+    <div class="bc__ac__row">
+      <span class="bc__ac__label">{{localize "BC.Sheet.Descriptions.Callme"}}</span>
+      <input name="system.id.callMe" type="text" value="{{system.id.callMe}}" />
+    </div>
+
+    <div class="bc__ac__row">
+      <span class="bc__ac__label">{{localize "BC.Sheet.Descriptions.Feelathome"}}</span>
+      <div class="bc__ac__row">
+        <div>
+          <input name="system.id.heritage" type="text" value="{{system.id.heritage}}" />
+          {{localize "BC.Sheet.Descriptions.Heritage"}}
+        </div>
+        <div>
+          <input name="system.id.homeland" type="text" value="{{system.id.homeland}}" />
+          {{localize "BC.Sheet.Descriptions.Homeland"}}
+        </div>
+        <div>
+          <input name="system.id.workplace" type="text" value="{{system.id.workplace}}" />
+          {{localize "BC.Sheet.Descriptions.Workplace"}}
+        </div>
+      </div>
+    </div>
+    <input name="system.id.wordsToLiveBy" type="text" value="{{system.id.wordsToLiveBy}}" />
+    {{localize "BC.Sheet.Descriptions.Word"}}
+  </div>
+
+  <div class="bc__ac__portrait">
+    <img alt="{{actor.name}}" data-action="editPortrait" src="{{actor.img}}" />
+  </div>
+
+  <div class="bc__ac__fields_and_skills">
+    {{#each fieldGroups as |field|}}
+      {{> "systems/brokencompass/templates/actor/partials/fields.hbs" field=field}}
+    {{/each}}
+  </div>
+
+  <section class="bc__ac__the_luck">
+    <h4 class="bc__ac__subheading">
+      {{localize "BC.Sheet.Descriptions.Luck"}}
+    </h4>
+    <div class="bc__ac__the_luck__row">
+      <div class="bc__ac__the_luck__count">
+        {{#each luck as |c|}}
+          <input type="checkbox" {{#if c.checked}}checked{{/if}} data-action="setLuck" data-value="{{c.value}}">
+        {{/each}}
+      </div>
+      {{localize "BC.Sheet.Descriptions.MaxLuck"}}
+      <input class="bc__ac__the_luck__max_luck" name="system.luck.maxPoints" type="text" inputmode="numeric"
+             value="{{system.luck.maxPoints}}" />
+      <div class="bc__ac__the_luck__coin">
+        <input class="bc__ac__the_luck__luck_coins" name="system.luck.coins" type="text" inputmode="numeric"
+               value="{{system.luck.coins}}" />
+        {{localize "BC.Sheet.Descriptions.LuckCoin"}}
+      </div>
+    </div>
+  </section>
+
+  <section class="bc__ac__feelings">
+    <h4 class="bc__ac__subheading">
+      {{localize "BC.Sheet.Descriptions.Feelings"}}
+    </h4>
+    {{#each feelingGroups as |feeling|}}
+      <div class="bc__ac__c_row">
+        <div class="bc__ac__i_feel__state">
+          +
+          {{#if feeling.good.value}}
+            <span class="icon-diamond_black_down" data-action="toggleFeeling" data-path="{{feeling.good.path}}"></span>
+          {{else}}
+            <span class="icon-diamond_white_down" data-action="toggleFeeling" data-path="{{feeling.good.path}}"></span>
+          {{/if}}
+          {{feeling.good.name}}
+        </div>
+        <div class="bc__ac__i_feel__field"> {{feeling.field}} </div>
+        <div class="bc__ac__i_feel__state">
+          {{feeling.bad.name}}
+          {{#if feeling.bad.value}}
+            <span class="icon-diamond_black_up" data-action="toggleFeeling" data-path="{{feeling.bad.path}}"></span>
+          {{else}}
+            <span class="icon-diamond_white_up" data-action="toggleFeeling" data-path="{{feeling.bad.path}}"></span>
+          {{/if}}
+          -
+        </div>
+      </div>
+    {{/each}}
+  </section>
+
+  <section class="bc__ac__expertise">
+    <h4 class="bc__ac__subheading">
+      {{localize "BC.Sheet.Descriptions.Expertise"}}
+    </h4>
+    {{#each system.expertise as |expert|}}
+      <input name="system.expertise.{{@key}}" type="text" value="{{expert}}" />
+    {{/each}}
+  </section>
+
+  <section class="bc__ac__scars_experience">
+    <h4 class="bc__ac__subheading">
+      {{localize "BC.Sheet.Descriptions.Scars"}}
+    </h4>
+    {{#each system.scars as |scar|}}
+      <input name="system.scars.{{@key}}" type="text" value="{{scar}}" />
+    {{/each}}
+  </section>
+
+  <section class="bc__ac__weapons_gear">
+    <h4 class="bc__ac__subheading">
+      {{localize "BC.Sheet.Descriptions.Weapons"}}
+    </h4>
+    {{#each system.weapons as |weapon|}}
+      <div class="bc__ac__weapons_gear__row">
+        <input class="bc__ac__weapons_gear__name" name="system.weapons.{{@key}}.name" type="text"
+               value="{{weapon.name}}" />
+        <input class="bc__ac__weapons_gear__description" name="system.weapons.{{@key}}.description" type="text"
+               value="{{weapon.description}}" />
+      </div>
+    {{/each}}
+  </section>
+
+  <section class="bc__ac__pockets">
+    <h4 class="bc__ac__subheading">
+      {{localize "BC.Sheet.Descriptions.Pockets"}}
+    </h4>
+    {{#each system.pockets as |slot|}}
+      <input name="system.pockets.{{@key}}" type="text" value="{{slot}}" />
+    {{/each}}
+  </section>
+
+  <section class="bc__ac__bag">
+    <h4 class="bc__ac__subheading">
+      {{localize "BC.Sheet.Descriptions.Bag"}}
+    </h4>
+    {{#each system.bag as |slot|}}
+      <input name="system.bag.{{@key}}" type="text" value="{{slot}}" />
+    {{/each}}
+  </section>
+
+  <section class="bc__ac__backpack">
+    <h4 class="bc__ac__subheading">
+      {{localize "BC.Sheet.Descriptions.Backpack"}}
+    </h4>
+    {{#each system.backpack as |slot|}}
+      <input name="system.backpack.{{@key}}" type="text" value="{{slot}}" />
+    {{/each}}
+  </section>
+
+  <section class="bc__ac__mags">
+    <h4 class="bc__ac__subheading">
+      {{localize "BC.Sheet.Descriptions.Mags"}}
+    </h4>
+    <div class="bc__ac__mags__row">
+      <span></span>
+      <span class="bc__ac__mags__label">{{localize "BC.Sheet.Descriptions.Pockets"}}</span>
+      <span class="bc__ac__mags__label">{{localize "BC.Sheet.Descriptions.Bag"}}</span>
+      <span class="bc__ac__mags__label">{{localize "BC.Sheet.Descriptions.Backpack"}}</span>
+    </div>
+    {{#each system.mags as |slot|}}
+      <div class="bc__ac__mags__row">
+        <input class="bc__ac__mags__name" name="system.mags.{{@key}}.type" type="text" value="{{slot.type}}" />
+        <input class="bc__ac__mags__pocket" name="system.mags.{{@key}}.pocket" type="text" value="{{slot.pocket}}" />
+        <input class="bc__ac__mags__bag" name="system.mags.{{@key}}.bag" type="text" value="{{slot.bag}}" />
+        <input class="bc__ac__mags__backpack" name="system.mags.{{@key}}.backpack" type="text"
+               value="{{slot.backpack}}" />
+      </div>
+    {{/each}}
+    <div class="bc__ac__mags__row">
+      <span></span>
+      <span class="bc__ac__mags__label">/2</span>
+      <span class="bc__ac__mags__label">/2</span>
+      <span class="bc__ac__mags__label">/9</span>
+    </div>
+  </section>
+
+  <section class="bc__ac__journal" data-journal-drop>
+    <h4 class="bc__ac__subheading">
+      {{localize "BC.Sheet.Journal.Title"}}
+    </h4>
+    {{#if journal}}
+      <div class="bc__ac__journal__item">
+        <img src="{{journal.img}}" alt="" />
+        <span class="bc__ac__journal__name">{{journal.name}}</span>
+        {{#unless journal.missing}}
+          <button type="button" data-action="openJournal">{{localize "BC.Sheet.Journal.Open"}}</button>
+        {{/unless}}
+        <button type="button" data-action="unequipJournal">{{localize "BC.Sheet.Journal.Unequip"}}</button>
+      </div>
+    {{else}}
+      <p class="bc__ac__journal__empty">{{localize "BC.Sheet.Journal.Drop"}}</p>
+    {{/if}}
+  </section>
+
+  {{> "systems/brokencompass/templates/actor/partials/dice-tray.hbs"}}
+
+</div>
